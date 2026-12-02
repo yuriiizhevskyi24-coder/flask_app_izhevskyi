@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading mb-4">
+    <p class="eyebrow mb-2">Зворотний зв'язок</p>
+    <h1 class="display-5 fw-bold">Контакти</h1>
+    <p class="lead text-secondary">Залиште повідомлення за допомогою форми нижче.</p>
+</section>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <section class="content-card h-100">
+            <h2>Контактна інформація</h2>
+            <p>Електронна пошта: <a href="mailto:yurii.izhevskyi.24@pnu.edu.ua">yurii.izhevskyi.24@pnu.edu.ua</a></p>
+            <p class="mb-0"><strong>Напрям:</strong> веброзробка та програмування</p>
+        </section>
+    </div>
+    <div class="col-lg-7">
+        <section class="content-card">
+            <h2>Написати повідомлення</h2>
+            <form method="post" action="{{ url_for('contacts') }}">
+                <div class="mb-3"><label for="name" class="form-label">Ваше ім'я</label><input class="form-control" type="text" id="name" name="name" required></div>
+                <div class="mb-3"><label for="email" class="form-label">Електронна пошта</label><input class="form-control" type="email" id="email" name="email" required></div>
+                <div class="mb-3"><label for="message" class="form-label">Повідомлення</label><textarea class="form-control" id="message" name="message" rows="5" required></textarea></div>
+                <button class="btn btn-primary px-4" type="submit">Надіслати</button>
+            </form>
+            <p class="form-note mt-3 mb-0">Форма демонстраційна: повідомлення не надсилаються на електронну пошту.</p>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section p-4 p-md-5 mb-4 rounded-4">
+    <div class="row align-items-center g-4">
+        <div class="col-md-8">
+            <p class="eyebrow mb-2">Портфоліо та резюме</p>
+            <h1 class="display-5 fw-bold">Юрій Іжевський</h1>
+            <p class="lead mb-0">Студент спеціальності «Інженерія програмного забезпечення»</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <img class="profile-image" src="{{ url_for('static', filename='images/profile.svg') }}" alt="Ілюстративний аватар профілю">
+        </div>
+    </div>
+</section>
+<section class="content-card mb-3"><h2>Про себе</h2><p>Навчаюся за спеціальністю «Інженерія програмного забезпечення». Цікавлюся веброзробкою та створенням програмних систем.</p></section>
+<section class="content-card mb-3"><h2>Освіта</h2><p>Вища освіта — у процесі здобуття. Спеціальність: Інженерія програмного забезпечення.</p></section>
+<section class="content-card mb-3"><h2>Навички</h2><ul><li>Алгоритмізація та програмування</li><li>Розробка вебзастосунків</li><li>Git та GitHub</li></ul></section>
+<section class="content-card mb-3"><h2>Технології</h2><p>Python, Flask, HTML, CSS, Bootstrap, Git.</p></section>
+<section class="content-card"><h2>Досвід роботи та проєкти</h2><p>Навчальний Flask-проєкт із маршрутизацією, шаблонами та Blueprints.</p></section>
+{% endblock %}

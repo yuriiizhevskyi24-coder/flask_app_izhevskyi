@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <aside class="col-md-3">
+        <nav class="user-menu content-card" aria-label="Меню користувача">
+            <h2 class="h5">Flask Application</h2>
+            <a href="{{ url_for('users.greetings', name='John', age=30) }}">FlaskApp</a>
+            <a href="{{ url_for('users.greetings', name='John', age=30) }}">Greet John</a>
+            <a href="{{ url_for('users.admin') }}">Admin</a>
+        </nav>
+    </aside>
+    <section class="col-md-9 content-card">
+        <h1 class="display-5">Hello :)</h1>
+        <h2 class="h4">User: {{ name }}</h2>
+        {% if age is not none %}
+            <p class="user-age">Age: {{ age }}</p>
+        {% else %}
+            <p class="user-age">Age: Not provided</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

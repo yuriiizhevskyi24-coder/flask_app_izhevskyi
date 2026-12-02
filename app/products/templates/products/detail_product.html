@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="content-card">
+    <p class="eyebrow">Інформація про товар</p>
+    <h1 class="display-5 fw-bold">{{ product.name }}</h1>
+    <p>{{ product.content }}</p>
+    <p class="fs-4 fw-bold">Ціна: ${{ product.price }}</p>
+    <a class="btn btn-outline-primary" href="{{ url_for('products.product_list') }}">Повернутися до товарів</a>
+</article>
+{% endblock %}

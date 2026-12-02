@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section p-4 p-md-5 mb-4 rounded-4">
+    <div class="row align-items-center g-4">
+        <div class="col-md-8">
+            <p class="eyebrow mb-2">Портфоліо та резюме</p>
+            <h1 class="display-5 fw-bold">Юрій Іжевський</h1>
+            <p class="lead mb-0">Студент спеціальності «Інженерія програмного забезпечення»</p>
+        </div>
+        <div class="col-md-4 text-center">
+            <img class="profile-image" src="{{ url_for('static', filename='images/profile.svg') }}" alt="Ілюстративний аватар профілю">
+        </div>
+    </div>
+</section>
+
+<nav class="section-nav mb-4" aria-label="Навігація розділами резюме">
+    <a href="#about">Про себе</a>
+    <a href="#education">Освіта</a>
+    <a href="#skills">Навички</a>
+    <a href="#technologies">Технології</a>
+    <a href="#experience">Проєкти</a>
+</nav>
+
+<section id="about" class="content-card mb-3">
+    <h2>Про себе</h2>
+    <p>Навчаюся за спеціальністю «Інженерія програмного забезпечення». Цікавлюся веброзробкою, створенням програмних систем і практичним застосуванням сучасних технологій. Прагну розвивати навички програмування та працювати над власними проєктами.</p>
+</section>
+
+<section id="education" class="content-card mb-3">
+    <h2>Освіта</h2>
+    <p class="mb-1"><strong>Вища освіта — у процесі здобуття</strong></p>
+    <p class="mb-0">Спеціальність: Інженерія програмного забезпечення.</p>
+</section>
+
+<section id="skills" class="content-card mb-3">
+    <h2>Навички</h2>
+    <ul class="mb-0">
+        <li>Основи алгоритмізації та програмування</li>
+        <li>Розробка простих вебзастосунків</li>
+        <li>Робота з Git та GitHub</li>
+        <li>Пошук і виправлення помилок у коді</li>
+    </ul>
+</section>
+
+<section id="technologies" class="content-card mb-3">
+    <h2>Технології</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <span class="technology-tag">Python</span>
+        <span class="technology-tag">Flask</span>
+        <span class="technology-tag">HTML</span>
+        <span class="technology-tag">CSS</span>
+        <span class="technology-tag">Bootstrap</span>
+        <span class="technology-tag">Git</span>
+        <span class="technology-tag">GitHub</span>
+    </div>
+</section>
+
+<section id="experience" class="content-card">
+    <h2>Досвід роботи та проєкти</h2>
+    <h3 class="h5">Навчальний Flask-проєкт</h3>
+    <p class="mb-0">Створення вебзастосунку на Flask із маршрутизацією, HTML-шаблонами, статичними файлами та адаптивним оформленням.</p>
+</section>
+{% endblock %}

@@ -23,3 +23,14 @@ main { flex: 1; }
 .user-menu a:hover { text-decoration: underline; }
 .user-age { color: #c34f68 !important; font-weight: 700; }
 @media (max-width: 576px) { main.container { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; } .content-card { padding: 1.15rem; } }
+
+.auth-card { max-width: 520px; }
+.profile-page { padding: 1.5rem; border-radius: 1rem; transition: background-color .2s, color .2s; }
+.profile-light { background: #f8fbff; color: #243247; border: 1px solid #d8e3ef; }
+.profile-dark { background: #202a38; color: #edf2f7; border: 1px solid #3b4b60; }
+.profile-panel { padding: 1.25rem; border-radius: .85rem; }
+.profile-light .profile-panel { background: #fff; border: 1px solid #e1e7ee; }
+.profile-dark .profile-panel { background: #2d3a4b; border: 1px solid #46566b; }
+.profile-dark .form-label, .profile-dark .table { color: #edf2f7; }
+.profile-dark .form-control { background: #f8fafc; color: #202a38; }
+.cookie-value { overflow-wrap: anywhere; max-width: 520px; }

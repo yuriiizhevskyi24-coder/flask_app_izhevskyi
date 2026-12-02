@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-page profile-{{ theme }}">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <p class="eyebrow mb-2">Особистий кабінет</p>
+            <h1 class="display-6 fw-bold mb-2">Ласкаво просимо, {{ username }}!</h1>
+            <p class="mb-0">Ви увійшли до системи. Тут можна керувати cookies та кольоровою схемою профілю.</p>
+        </div>
+        <form method="post" action="{{ url_for('users.logout') }}">
+            <button class="btn btn-outline-danger" type="submit">Вийти</button>
+        </form>
+    </div>
+
+    <section class="profile-panel mb-4">
+        <h2 class="h4">Кольорова схема</h2>
+        <p>Виберіть вигляд сторінки профілю:</p>
+        <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-light border" href="{{ url_for('users.set_profile_theme', theme='light') }}">Світла тема</a>
+            <a class="btn btn-dark" href="{{ url_for('users.set_profile_theme', theme='dark') }}">Темна тема</a>
+        </div>
+    </section>
+
+    <section class="profile-panel mb-4">
+        <h2 class="h4">Додати cookie</h2>
+        <form method="post" class="row g-3">
+            <input type="hidden" name="action" value="add_cookie">
+            <div class="col-md-4">
+                <label class="form-label" for="cookie_key">Ключ</label>
+                <input class="form-control" id="cookie_key" name="cookie_key" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="cookie_value">Значення</label>
+                <input class="form-control" id="cookie_value" name="cookie_value" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="max_age">Термін дії (секунди)</label>
+                <input class="form-control" id="max_age" name="max_age" type="number" min="1" required>
+            </div>
+            <div class="col-12"><button class="btn btn-success" type="submit">Додати cookie</button></div>
+        </form>
+    </section>
+
+    <section class="profile-panel mb-4">
+        <h2 class="h4">Видалити cookie за ключем</h2>
+        <form method="post" class="row g-3">
+            <input type="hidden" name="action" value="delete_cookie">
+            <div class="col-md-8">
+                <label class="form-label" for="delete_key">Ключ cookie</label>
+                <input class="form-control" id="delete_key" name="delete_key" required>
+            </div>
+            <div class="col-md-4 align-self-end"><button class="btn btn-warning" type="submit">Видалити cookie</button></div>
+        </form>
+    </section>
+
+    <section class="profile-panel mb-4">
+        <h2 class="h4">Видалити всі cookies</h2>
+        <form method="post">
+            <input type="hidden" name="action" value="delete_all">
+            <button class="btn btn-danger" type="submit">Видалити всі cookies</button>
+        </form>
+    </section>
+
+    <section class="profile-panel">
+        <h2 class="h4">Поточні cookies</h2>
+        {% if cookies %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead><tr><th>Ключ</th><th>Значення</th></tr></thead>
+                <tbody>{% for key, value in cookies %}<tr><td>{{ key }}</td><td class="cookie-value">{{ value }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="mb-0">Збережених cookies немає.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

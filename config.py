@@ -1,1 +1,1 @@
-SECRET_KEY = "lab3-development-key"
+SECRET_KEY = "lab4-development-key"

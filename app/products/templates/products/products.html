@@ -1,17 +1,28 @@
 {% extends "base.html" %}
-
 {% block content %}
-<h1 class="display-5 fw-bold mb-4">Список товарів</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <h1 class="display-5 fw-bold mb-0">Список товарів</h1>
+    <a class="btn btn-primary" href="{{ url_for('products.product_add') }}">Додати товар</a>
+</div>
 <div class="row g-4">
     {% for product in products %}
     <div class="col-md-6 col-lg-4">
         <article class="content-card h-100">
+            {% if product.image %}
+            <img class="img-fluid rounded mb-3 product-image" src="{{ url_for('products.static', filename=product.image) }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="product-placeholder mb-3">Зображення відсутнє</div>
+            {% endif %}
             <h2 class="h4">{{ product.name }}</h2>
-            <p>{{ product.content }}</p>
-            <p class="fw-bold">Ціна: ${{ product.price }}</p>
-            <a class="btn btn-primary" href="{{ url_for('products.product_detail', product_id=product.id) }}">Детальніше</a>
+            <p class="text-secondary">{{ product.category }}</p>
+            <p class="fw-bold">Ціна: {{ "%.2f"|format(product.price) }}</p>
+            <p>Кількість: {{ product.quantity }}</p>
+            <p class="small text-secondary">Додано: {{ product.created_at }}</p>
+            <a class="btn btn-outline-primary" href="{{ url_for('products.product_detail', product_id=product.id) }}">Детальніше</a>
         </article>
     </div>
+    {% else %}
+    <p>Товарів поки немає. Додайте перший товар.</p>
     {% endfor %}
 </div>
 {% endblock %}

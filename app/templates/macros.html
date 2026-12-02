@@ -1,0 +1,17 @@
+{% macro render_field(field, rows=None, cols=None) %}
+<div class="mb-3">
+    {{ field.label(class="form-label") }}
+    {% if field.type == "TextAreaField" %}
+        {{ field(class="form-control", rows=rows or 4, cols=cols or 40) }}
+    {% else %}
+        {{ field(class="form-control" if field.type != "SelectField" else "form-select") }}
+    {% endif %}
+    {% if field.errors %}
+        <ul class="text-danger small mt-1 mb-0">
+            {% for error in field.errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endmacro %}

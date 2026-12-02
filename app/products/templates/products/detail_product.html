@@ -1,11 +1,26 @@
 {% extends "base.html" %}
-
 {% block content %}
 <article class="content-card">
     <p class="eyebrow">Інформація про товар</p>
+    {% if product.image %}
+    <img class="img-fluid rounded mb-3 product-detail-image" src="{{ url_for('products.static', filename=product.image) }}" alt="{{ product.name }}">
+    {% else %}
+    <div class="product-placeholder mb-3">Зображення відсутнє</div>
+    {% endif %}
     <h1 class="display-5 fw-bold">{{ product.name }}</h1>
     <p>{{ product.content }}</p>
-    <p class="fs-4 fw-bold">Ціна: ${{ product.price }}</p>
-    <a class="btn btn-outline-primary" href="{{ url_for('products.product_list') }}">Повернутися до товарів</a>
+    <dl class="row">
+        <dt class="col-sm-3">Категорія</dt><dd class="col-sm-9">{{ product.category }}</dd>
+        <dt class="col-sm-3">Ціна</dt><dd class="col-sm-9">{{ "%.2f"|format(product.price) }}</dd>
+        <dt class="col-sm-3">Кількість</dt><dd class="col-sm-9">{{ product.quantity }}</dd>
+        <dt class="col-sm-3">Створено</dt><dd class="col-sm-9">{{ product.created_at }}</dd>
+    </dl>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="{{ url_for('products.product_edit', product_id=product.id) }}">Редагувати</a>
+        <form method="post" action="{{ url_for('products.product_delete', product_id=product.id) }}" onsubmit="return confirm('Видалити цей товар?');">
+            <button class="btn btn-danger" type="submit">Видалити</button>
+        </form>
+        <a class="btn btn-outline-secondary" href="{{ url_for('products.product_list') }}">До списку</a>
+    </div>
 </article>
 {% endblock %}

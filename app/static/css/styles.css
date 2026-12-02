@@ -34,3 +34,7 @@ main { flex: 1; }
 .profile-dark .form-label, .profile-dark .table { color: #edf2f7; }
 .profile-dark .form-control { background: #f8fafc; color: #202a38; }
 .cookie-value { overflow-wrap: anywhere; max-width: 520px; }
+
+.product-image { width: 100%; height: 190px; object-fit: cover; }
+.product-detail-image { max-height: 360px; object-fit: contain; }
+.product-placeholder { min-height: 150px; display: grid; place-items: center; border: 1px dashed #aab6c5; border-radius: .75rem; color: #66758a; background: #f5f7fa; }

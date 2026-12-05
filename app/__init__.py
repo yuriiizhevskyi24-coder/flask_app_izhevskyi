@@ -13,6 +13,7 @@ def create_app(config_name=None):
 
     from . import views
     from .posts import models
+    from .products import models as product_models
     from .posts import post_bp
     from .users import user_bp
     from .products import product_bp

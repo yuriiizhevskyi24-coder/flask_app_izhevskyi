@@ -1,6 +1,7 @@
 from flask import Flask, render_template
+from flask_login import current_user
 from .config import config_by_name
-from .extensions import db, migrate
+from .extensions import db, migrate, bcrypt, login_manager
 
 
 def create_app(config_name=None):
@@ -10,6 +11,14 @@ def create_app(config_name=None):
 
     db.init_app(app)
     migrate.init_app(app, db)
+    bcrypt.init_app(app)
+    login_manager.init_app(app)
+
+    from .posts.models import User
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return db.session.get(User, int(user_id))
 
     from . import views
     from .posts import models
@@ -28,4 +37,6 @@ def create_app(config_name=None):
         return render_template("404.html", title="Сторінку не знайдено"), 404
 
     return app
+
+
 app = create_app()

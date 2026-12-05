@@ -6,3 +6,4 @@ email-validator
 tinydb
 Flask-SQLAlchemy>=3.1
 Flask-Migrate>=4.0
+\nFlask-Bcrypt>=1.0.1\nFlask-Login>=0.6.3\n

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="content-card">
+    <h1 class="h2">Зареєстровані користувачі</h1>
+    <p>Кількість користувачів: <strong>{{ users_count }}</strong></p>
+    <div class="table-responsive"><table class="table table-striped">
+        <thead><tr><th>ID</th><th>Username</th><th>Email</th></tr></thead>
+        <tbody>{% for user in users %}<tr><td>{{ user.id }}</td><td>{{ user.username }}</td><td>{{ user.email }}</td></tr>{% else %}<tr><td colspan="3">Користувачів поки немає.</td></tr>{% endfor %}</tbody>
+    </table></div>
+</section>
+{% endblock %}

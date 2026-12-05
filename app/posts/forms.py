@@ -1,8 +1,9 @@
-
 from flask_wtf import FlaskForm
-from wtforms import StringField, TextAreaField, BooleanField, SelectField, SelectMultipleField, DateTimeLocalField, SubmitField
+from wtforms import (
+    StringField, TextAreaField, BooleanField, SelectField,
+    SelectMultipleField, DateTimeLocalField, SubmitField
+)
 from wtforms.validators import DataRequired, Length
-
 from .models import PostCategory, User, Tag
 
 

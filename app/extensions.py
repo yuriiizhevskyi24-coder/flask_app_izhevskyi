@@ -1,7 +1,8 @@
-
 from sqlalchemy import MetaData
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
+from flask_bcrypt import Bcrypt
+from flask_login import LoginManager
 
 naming_convention = {
     "ix": "ix_%(column_0_label)s",
@@ -12,6 +13,10 @@ naming_convention = {
 }
 
 metadata = MetaData(naming_convention=naming_convention)
-
 db = SQLAlchemy(metadata=metadata)
 migrate = Migrate()
+bcrypt = Bcrypt()
+login_manager = LoginManager()
+login_manager.login_view = "users.login"
+login_manager.login_message = "Спочатку увійдіть у систему."
+login_manager.login_message_category = "warning"

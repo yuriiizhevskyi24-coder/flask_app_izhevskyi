@@ -3,16 +3,10 @@
 <div class="auth-card content-card mx-auto">
     <h1 class="h2 mb-4">Вхід до системи</h1>
     <form method="post">
-        <div class="mb-3">
-            <label for="username" class="form-label">Ім’я користувача</label>
-            <input class="form-control" id="username" name="username" type="text" required autocomplete="username">
-        </div>
-        <div class="mb-3">
-            <label for="password" class="form-label">Пароль</label>
-            <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password">
-        </div>
+        <div class="mb-3"><label for="username" class="form-label">Ім’я користувача</label><input class="form-control" id="username" name="username" type="text" required autocomplete="username"></div>
+        <div class="mb-3"><label for="password" class="form-label">Пароль</label><input class="form-control" id="password" name="password" type="password" required autocomplete="current-password"></div>
         <button class="btn btn-primary w-100" type="submit">Увійти</button>
     </form>
-    <p class="form-note mt-3 mb-0">Демонстраційні дані: <strong>admin</strong> / <strong>12345</strong></p>
+    <p class="mt-3 mb-0">Немає акаунта? <a href="{{ url_for('users.register') }}">Зареєструватися</a></p>
 </div>
 {% endblock %}

@@ -1,13 +1,13 @@
 from datetime import datetime
 
-from flask import flash, redirect, render_template, session, url_for
+from flask import flash, redirect, render_template, url_for
 from flask_wtf import FlaskForm
 from wtforms import SubmitField
 
 from ..extensions import db
 from . import post_bp
 from .forms import PostForm
-from .models import Post, PostCategory
+from .models import Post, PostCategory, User, Tag
 
 
 class DeletePostForm(FlaskForm):
@@ -37,7 +37,8 @@ def create_post():
             posted=form.publish_date.data,
             category=PostCategory(form.category.data),
             is_active=bool(form.enabled.data),
-            author=session.get("username", "Іжевський Юрій")[:20],
+            user=db.session.get(User, form.author_id.data),
+            tags=[db.session.get(Tag, tag_id) for tag_id in form.tags.data],
         )
         db.session.add(post)
         db.session.commit()
@@ -64,6 +65,8 @@ def update_post(id):
         post.is_active = bool(form.enabled.data)
         post.posted = form.publish_date.data
         post.category = PostCategory(form.category.data)
+        post.user = db.session.get(User, form.author_id.data)
+        post.tags = [db.session.get(Tag, tag_id) for tag_id in form.tags.data]
         db.session.commit()
         flash("Пост успішно оновлено.", "success")
         return redirect(url_for("posts.detail_post", id=post.id))
@@ -74,6 +77,9 @@ def update_post(id):
         form.enabled.data = post.is_active
         form.publish_date.data = post.posted
         form.category.data = post.category.name
+        if post.user_id:
+            form.author_id.data = post.user_id
+        form.tags.data = [tag.id for tag in post.tags]
 
     return render_template(
         "posts/add_post.html",

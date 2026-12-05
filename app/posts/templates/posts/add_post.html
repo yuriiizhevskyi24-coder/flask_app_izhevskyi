@@ -12,8 +12,11 @@
             {{ render_field(form.enabled) }}
             {{ render_field(form.publish_date) }}
             {{ render_field(form.category) }}
+            {{ render_field(form.author_id) }}
+            {{ render_field(form.tags) }}
             {{ render_field(form.submit) }}
         </form>
+            <p class="text-muted mt-2">Для вибору кількох тегів утримуйте Ctrl.</p>
     </div>
 </section>
 {% endblock %}

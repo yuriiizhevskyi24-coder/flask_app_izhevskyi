@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import render_field %}
+
+{% block content %}
+<section class="container py-4">
+    <div class="card p-4 post-form">
+        <h1>{{ title }}</h1>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            {{ render_field(form.title) }}
+            {{ render_field(form.content) }}
+            {{ render_field(form.enabled) }}
+            {{ render_field(form.publish_date) }}
+            {{ render_field(form.category) }}
+            {{ render_field(form.submit) }}
+        </form>
+    </div>
+</section>
+{% endblock %}

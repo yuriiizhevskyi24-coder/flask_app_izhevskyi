@@ -18,4 +18,29 @@
 <section class="content-card mb-3"><h2>Навички</h2><ul><li>Алгоритмізація та програмування</li><li>Розробка вебзастосунків</li><li>Git та GitHub</li></ul></section>
 <section class="content-card mb-3"><h2>Технології</h2><p>Python, Flask, HTML, CSS, Bootstrap, Git.</p></section>
 <section class="content-card"><h2>Досвід роботи та проєкти</h2><p>Навчальний Flask-проєкт із маршрутизацією, шаблонами та Blueprints.</p></section>
+
+<section class="content-card mt-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h2 class="mb-0">Мої публікації</h2>
+        <a class="btn btn-primary" href="{{ url_for('posts.create_post') }}">Додати пост</a>
+    </div>
+    {% if posts %}
+        <div class="row g-3">
+        {% for post in posts %}
+            <div class="col-md-6">
+                <article class="border rounded-3 p-3 h-100">
+                    <h3 class="h5">{{ post.title }}</h3>
+                    <p>{{ post.content[:150] }}{% if post.content|length > 150 %}…{% endif %}</p>
+                    <small class="text-muted">{{ post.category.value if post.category.value is defined else post.category }} · {{ post.posted.strftime('%d.%m.%Y %H:%M') }}</small>
+                    <div class="mt-3"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('posts.detail_post', id=post.id) }}">Переглянути</a></div>
+                </article>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <p>Публікацій поки немає. Створіть перший пост.</p>
+    {% endif %}
+    <a class="btn btn-outline-secondary mt-3" href="{{ url_for('posts.all_posts') }}">Усі пости</a>
+</section>
+
 {% endblock %}

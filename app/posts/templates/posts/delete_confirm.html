@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="card p-4">
+        <h1 class="h2">Видалити пост?</h1>
+        <p>Ви справді хочете видалити «{{ post.title }}»?</p>
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.submit(class="btn btn-danger") }}
+            <a class="btn btn-secondary" href="{{ url_for('posts.detail_post', id=post.id) }}">Скасувати</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

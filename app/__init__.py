@@ -1,11 +1,30 @@
-from flask import Flask
+from flask import Flask, render_template
+from .config import config_by_name
+from .extensions import db, migrate
 
-app = Flask(__name__)
-app.config.from_pyfile("../config.py")
 
-from . import views
-from .users import user_bp
-from .products import product_bp
+def create_app(config_name=None):
+    app = Flask(__name__)
+    selected_config = config_name or "development"
+    app.config.from_object(config_by_name.get(selected_config, config_by_name["development"]))
 
-app.register_blueprint(user_bp)
-app.register_blueprint(product_bp)
+    db.init_app(app)
+    migrate.init_app(app, db)
+
+    from . import views
+    from .posts import models
+    from .posts import post_bp
+    from .users import user_bp
+    from .products import product_bp
+
+    app.register_blueprint(views.main_bp)
+    app.register_blueprint(user_bp)
+    app.register_blueprint(product_bp)
+    app.register_blueprint(post_bp)
+
+    @app.errorhandler(404)
+    def not_found(error):
+        return render_template("404.html", title="Сторінку не знайдено"), 404
+
+    return app
+app = create_app()

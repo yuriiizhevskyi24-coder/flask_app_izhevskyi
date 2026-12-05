@@ -6,7 +6,6 @@ product_bp = Blueprint(
     url_prefix="",
     template_folder="templates",
     static_folder="static",
-    static_url_path="/product-static",
 )
 
 from . import views
